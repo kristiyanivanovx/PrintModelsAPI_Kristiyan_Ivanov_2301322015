@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -73,11 +74,18 @@ class NamedRead(ORMModel):
     name: str
 
 
+class Difficulty(str, Enum):
+    easy = "easy"
+    medium = "medium"
+    hard = "hard"
+
+
 class PrintModelCreate(BaseModel):
     name: str = Field(min_length=1, max_length=160)
     instructions: str = Field(min_length=1)
     print_time_minutes: int = Field(gt=0)
     copies: int = Field(gt=0)
+    difficulty: Difficulty
     designer_id: int = Field(gt=0)
     category_id: Optional[int] = Field(default=None, gt=0)
 
@@ -92,6 +100,7 @@ class PrintModelUpdate(BaseModel):
     instructions: Optional[str] = Field(default=None, min_length=1)
     print_time_minutes: Optional[int] = Field(default=None, gt=0)
     copies: Optional[int] = Field(default=None, gt=0)
+    difficulty: Optional[Difficulty] = None
     designer_id: Optional[int] = Field(default=None, gt=0)
     category_id: Optional[int] = Field(default=None, gt=0)
 
@@ -127,6 +136,7 @@ class PrintModelRead(ORMModel):
     instructions: str
     print_time_minutes: int
     copies: int
+    difficulty: Difficulty
     designer_id: int
     category_id: Optional[int]
 

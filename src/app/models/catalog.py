@@ -36,6 +36,7 @@ class PrintModel(Base):
         UniqueConstraint("designer_id", "name_key", name="uq_print_models_designer_name"),
         CheckConstraint("print_time_minutes > 0", name="ck_print_time_positive"),
         CheckConstraint("copies > 0", name="ck_copies_positive"),
+        CheckConstraint("difficulty IN ('easy', 'medium', 'hard')", name="ck_print_difficulty_allowed"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
@@ -44,6 +45,7 @@ class PrintModel(Base):
     instructions: Mapped[str] = mapped_column(Text, nullable=False)
     print_time_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
     copies: Mapped[int] = mapped_column(Integer, nullable=False)
+    difficulty: Mapped[str] = mapped_column(String(10), nullable=False)
     designer_id: Mapped[int] = mapped_column(ForeignKey("designers.id", ondelete="RESTRICT"), nullable=False)
     category_id: Mapped[Optional[int]] = mapped_column(ForeignKey("categories.id", ondelete="SET NULL"), nullable=True)
 
